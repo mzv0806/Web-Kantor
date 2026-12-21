@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Semesta Bangun Abadi</title>
+<meta name="claude:search" content="Website company profile C.V. Semesta Bangun Abadi, perusahaan jasa konstruksi di seluruh Indonesia. Halaman satu layar dengan bagian Beranda, Tentang Kami, Layanan, Galeri, dan Kontak, plus tombol WhatsApp dan formulir konsultasi. Tampilan biru tua dengan aksen kuning, bersih dan profesional, nyaman di HP dan laptop. Juga disebut compro konstruksi atau profil perusahaan kontraktor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: header menempel di atas, pita biru tua untuk hero, lalu bagian terang bergantian. Satu halaman, anchor ke 5 bagian. */
+:root {
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --soft: #E7EEF4;
+  --ink: #132433;
+  --muted: #506070;
+  --line: #D6DEE6;
+  --brand: #12395B;
+  --brand-ink: #FFFFFF;
+  --brand-text: #12395B;
+  --accent: #E8A600;
+  --accent-ink: #1B1400;
+  --wa: #0F7A3E;
+  --hero: #0F3250;
+  --hero-ink: #FFFFFF;
+  --hero-muted: #BDD0E0;
+  --hero-line: #5F86A8;
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1620; --surface: #12212D; --soft: #172B3B; --ink: #E7EDF3; --muted: #9DAFBD;
+    --line: #25384A; --brand: #2C6AA3; --brand-ink: #FFFFFF; --brand-text: #8FB9E0;
+    --accent: #F0B429; --accent-ink: #1B1400; --wa: #1A9A52; --hero: #0A2239;
+    --hero-line: #4F7799; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1620; --surface: #12212D; --soft: #172B3B; --ink: #E7EDF3; --muted: #9DAFBD;
+  --line: #25384A; --brand: #2C6AA3; --brand-ink: #FFFFFF; --brand-text: #8FB9E0;
+  --accent: #F0B429; --accent-ink: #1B1400; --wa: #1A9A52; --hero: #0A2239;
+  --hero-line: #4F7799; color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 40; background: var(--surface);
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--brand-text); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.wrap {
+  max-width: 72rem; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+section { scroll-margin-top: calc(4.5rem + env(safe-area-inset-top, 0px)); }
+.band { padding-block: clamp(3rem, 8vw, 5.5rem); }
+.eyebrow {
+  font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--brand-text); margin-bottom: .75rem;
+}
+.section-head { max-width: 40rem; display: grid; gap: .75rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.section-head h2 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); font-weight: 800; }
+.section-head p { color: var(--muted); }
+
+/* Tombol */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 2.9rem; padding: .7rem 1.25rem; border-radius: 6px; border: 2px solid transparent;
+  font: 600 .95rem/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+}
+.btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { filter: brightness(1.08); }
+.btn-ghost { border-color: var(--hero-line); color: var(--hero-ink); background: transparent; }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.btn-outline { border-color: var(--line); color: var(--ink); background: var(--surface); min-height: 2.4rem; padding: .4rem .85rem; font-size: .85rem; }
+.btn-outline:hover { border-color: var(--brand-text); }
+
+/* Header */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--ink); min-width: 0; }
+.brand svg { width: 2.4rem; height: 2.4rem; flex: none; }
+.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; line-height: 1.1; letter-spacing: .01em; }
+.brand-name small { display: block; font: 500 .68rem/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: .2rem; }
+.menu-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; cursor: pointer;
+}
+.menu-btn svg { width: 1.3rem; height: 1.3rem; }
+.nav {
+  display: none; position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: .5rem max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px));
+  flex-direction: column;
+}
+.nav.open { display: flex; }
+.nav a.link { padding: .8rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 500; }
+.nav a.link:last-of-type { border-bottom: 0; }
+.nav .btn { margin-top: .6rem; }
+@media (min-width: 860px) {
+  .menu-btn { display: none; }
+  .nav { display: flex; position: static; flex-direction: row; align-items: center; gap: 1.6rem; padding: 0; border: 0; background: none; }
+  .nav a.link { padding: .4rem 0; border: 0; font-size: .95rem; color: var(--muted); border-bottom: 2px solid transparent; }
+  .nav a.link:hover { color: var(--ink); border-bottom-color: var(--accent); }
+  .nav .btn { margin: 0 0 0 .4rem; min-height: 2.5rem; padding: .45rem 1rem; }
+}
+
+/* Beranda */
+.hero { background: var(--hero); color: var(--hero-ink); }
+.hero .band { padding-block: clamp(2.5rem, 7vw, 5rem); }
+.hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+.hero h1 { font-size: clamp(2.1rem, 6.4vw, 3.7rem); font-weight: 800; }
+.hero h1 em { font-style: normal; box-shadow: inset 0 -.28em 0 var(--accent); color: var(--hero-ink); }
+.hero .lead { color: var(--hero-muted); font-size: clamp(1rem, 2.2vw, 1.15rem); max-width: 34rem; margin-top: 1.25rem; }
+.hero .eyebrow { color: var(--accent); }
+.cta-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.75rem; }
+.hero-art { min-width: 0; }
+.hero-art svg { width: 100%; height: auto; display: block; }
+.coverage {
+  margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font-size: .88rem; color: var(--hero-muted);
+}
+.coverage span::before { content: ""; display: inline-block; width: .5rem; height: .5rem; background: var(--accent); margin-right: .5rem; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 3rem; } }
+
+.segments { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.segment { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem; display: grid; gap: .6rem; align-content: start; min-width: 0; }
+.segment svg { width: 2.1rem; height: 2.1rem; color: var(--brand-text); }
+.segment h3 { font-size: 1.1rem; font-weight: 700; }
+.segment p { color: var(--muted); font-size: .94rem; }
+
+/* Tentang */
+.about-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: 1.05fr .95fr; gap: 3.5rem; } }
+.about-copy { display: grid; gap: 1.1rem; min-width: 0; }
+.about-copy p { color: var(--muted); max-width: 38rem; }
+.about-copy p:first-of-type { color: var(--ink); font-size: 1.08rem; }
+.vm { display: grid; gap: 1rem; min-width: 0; }
+.vm-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem; }
+.vm-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-text); }
+.vm-card ul { margin: 0; padding-left: 1.15rem; color: var(--muted); display: grid; gap: .45rem; font-size: .96rem; }
+.vm-card p { color: var(--muted); font-size: .96rem; }
+.values { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin-top: clamp(2rem, 5vw, 3rem); }
+.value { background: var(--surface); padding: 1.3rem; min-width: 0; }
+.value b { display: block; font-family: var(--font-display); font-size: 1.05rem; margin-bottom: .3rem; }
+.value span { color: var(--muted); font-size: .92rem; }
+
+/* Layanan */
+.alt { background: var(--soft); }
+.services { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.service { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.6rem; display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.service .ico { width: 3rem; height: 3rem; border-radius: 6px; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; }
+.service .ico svg { width: 1.6rem; height: 1.6rem; }
+.service h3 { font-size: 1.3rem; font-weight: 800; }
+.service > p { color: var(--muted); font-size: .96rem; }
+.service ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-size: .93rem; }
+.service li { padding-left: 1.3rem; position: relative; }
+.service li::before { content: ""; position: absolute; left: 0; top: .55em; width: .55rem; height: .55rem; background: var(--accent); }
+.flow-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; margin: clamp(2.5rem, 6vw, 3.5rem) 0 1.25rem; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); counter-reset: step; }
+.flow li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; display: grid; gap: .4rem; align-content: start; min-width: 0; }
+.flow li::before {
+  content: counter(step); width: 1.9rem; height: 1.9rem; display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-ink); font: 800 .95rem var(--font-display); border-radius: 50%;
+}
+.flow b { font-family: var(--font-display); font-size: 1rem; }
+.flow span { color: var(--muted); font-size: .88rem; }
+
+/* Galeri */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: .5rem 1rem; font: 500 .9rem var(--font-body); cursor: pointer; min-height: 2.5rem; }
+.chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; }
+.tile .ph { aspect-ratio: 4 / 3; max-width: 100%; background: var(--soft); color: var(--brand-text); display: block; }
+.tile .ph svg { width: 100%; height: 100%; display: block; }
+.tile .cap { padding: .95rem 1.1rem 1.15rem; display: grid; gap: .15rem; }
+.tile .cap b { font-family: var(--font-display); font-size: 1rem; }
+.tile .cap span { color: var(--muted); font-size: .86rem; }
+.gal-note { margin-top: 1.25rem; font-size: .85rem; color: var(--muted); }
+
+/* Kontak */
+.contact-grid { display: grid; gap: 1.5rem; }
+@media (min-width: 900px) { .contact-grid { grid-template-columns: .95fr 1.05fr; gap: 2.5rem; } }
+.info { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.info-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem 1.3rem; display: grid; gap: .45rem; min-width: 0; }
+.info-item .lab { font-size: .76rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.info-item .val { font-weight: 500; overflow-wrap: anywhere; }
+.info-item .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; }
+.form { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: clamp(1.2rem, 4vw, 1.9rem); display: grid; gap: 1rem; min-width: 0; }
+.form h3 { font-size: 1.3rem; font-weight: 800; }
+.form > p { color: var(--muted); font-size: .93rem; margin-top: -.5rem; }
+.field { display: grid; gap: .35rem; min-width: 0; }
+.field label { font-size: .85rem; font-weight: 600; }
+.field input, .field select, .field textarea {
+  width: 100%; font: 400 1rem var(--font-body); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: .7rem .8rem; min-height: 2.9rem;
+}
+.field textarea { min-height: 6rem; resize: vertical; }
+.two { display: grid; gap: 1rem; }
+@media (min-width: 560px) { .two { grid-template-columns: 1fr 1fr; } }
+
+/* Footer */
+.site-footer { background: var(--hero); color: var(--hero-muted); }
+.foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; padding-block: 1.75rem; font-size: .88rem; }
+.foot b { color: var(--hero-ink); font-family: var(--font-display); }
+.foot a { color: var(--hero-muted); }
+
+/* Tombol WhatsApp melayang */
+.wa-float {
+  position: fixed; z-index: 45;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.1rem;
+  background: var(--wa); color: #fff; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,.28);
+}
+.wa-float svg { width: 1.5rem; height: 1.5rem; }
+@media (max-width: 480px) { .wa-float span { display: none; } .wa-float { padding: .95rem; } }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<!-- Ikon dan ilustrasi yang dipakai ulang -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 14.96l-.3-.18-3 .87.9-2.9-.2-.3A8.1 8.1 0 0 1 12.04 3.8Zm-3.1 3.9c-.2 0-.5.07-.75.35-.26.28-1 .97-1 2.37 0 1.4 1.03 2.75 1.17 2.94.15.2 2 3.2 4.9 4.36 2.43.96 2.92.77 3.44.72.52-.05 1.7-.7 1.94-1.37.24-.68.24-1.26.17-1.38-.07-.12-.26-.2-.55-.34-.28-.15-1.7-.84-1.97-.94-.26-.1-.45-.14-.64.15-.2.28-.74.93-.9 1.12-.17.2-.33.22-.62.08-.28-.15-1.2-.44-2.28-1.4-.84-.76-1.4-1.7-1.57-1.98-.16-.28-.02-.44.13-.58.13-.13.28-.33.43-.5.14-.17.19-.28.28-.47.1-.2.05-.36-.02-.5-.07-.15-.64-1.58-.89-2.16-.23-.56-.47-.48-.64-.49h-.55Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-biz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 21V9l8-5v17M12 21h8V11l-8-2M7 12h2M7 15h2M7 18h2M15 14h2M15 17h2"/></symbol>
+  <symbol id="i-gov" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18M3 9.5h18"/></symbol>
+  <symbol id="i-b2b" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 12.5 8 9l4 2.5 4-3.5 4 3.5M4 12.5 8 16l3 1.5a1.4 1.4 0 0 0 2 0l5-3.5 2-1.5M9 16.5l2.2 2.5"/></symbol>
+  <symbol id="i-civil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 21h18M5 21V8h14v13M5 14.5h14M9 8V4h6v4M9 21v-6.5M15 21v-6.5"/></symbol>
+  <symbol id="i-me" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M13 2.5 5.5 13.5H11L10 21.5l8-11.5h-5.5L13 2.5Z"/></symbol>
+  <symbol id="i-reno" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M14.5 6.5a4 4 0 0 0 4.9 4.9L21 13l-3 3-1.6-1.6-8.9 6.1-2.5-2.5 6.1-8.9L9.5 7.5l3-3 2 2Z"/></symbol>
+
+  <symbol id="s-civil" viewBox="0 0 240 180"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M10 160h220"/><path d="M50 160V50M110 160V50M170 160V50M50 50h120M50 85h120M50 120h120"/><path d="M50 85l60-35M110 85l60-35M50 120l60-35M110 120l60-35" stroke-width="1.2" opacity=".55"/><path d="M180 160V30M180 30h45M200 30v28M200 58v6" stroke-width="2.4"/><path d="M196 64h8v8h-8z"/></g></symbol>
+  <symbol id="s-me" viewBox="0 0 240 180"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="28" y="30" width="86" height="120" rx="3"/><path d="M28 62h86M28 94h86M28 126h86M52 30v120M90 30v120" stroke-width="1.3" opacity=".6"/><circle cx="40" cy="78" r="4"/><circle cx="71" cy="78" r="4"/><circle cx="102" cy="78" r="4"/><path d="M114 46h40v30h42M114 110h58v-24h24M196 76v-22M196 86V120h14" /><circle cx="214" cy="120" r="6"/><path d="M150 150h60" stroke-width="1.3" opacity=".6"/><path d="M178 30l-9 18h12l-9 18" stroke-width="2.4"/></g></symbol>
+  <symbol id="s-reno" viewBox="0 0 240 180"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M10 160h220"/><path d="M40 160V84l60-44 60 44v76M84 160v-40h32v40M130 100h18v18h-18z"/><path d="M178 160l14-92M206 160l-6-92M184 74h18M182 98h18M180 122h18M178 146h18" stroke-width="1.8"/></g></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#beranda" aria-label="C.V. Semesta Bangun Abadi, ke Beranda">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="var(--brand)"/><path d="M8 31h24M11 31V17h7v14M18 31V10h7v21M25 31V21h6v10" fill="none" stroke="var(--brand-ink)" stroke-width="2.2" stroke-linejoin="round"/><rect x="8" y="33" width="24" height="2.4" fill="var(--accent)"/></svg>
+      <span class="brand-name">Semesta Bangun Abadi<small>C.V. Jasa Konstruksi</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Menu utama">
+      <a class="link" href="#beranda">Beranda</a>
+      <a class="link" href="#tentang">Tentang Kami</a>
+      <a class="link" href="#layanan">Layanan</a>
+      <a class="link" href="#galeri">Galeri</a>
+      <a class="link" href="#kontak">Kontak</a>
+      <a class="btn btn-wa" data-wa href="#kontak" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- BERANDA -->
+  <section id="beranda" class="hero">
+    <div class="wrap band">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Kontraktor di seluruh Indonesia</p>
+          <h1>Bangunan yang <em>kokoh</em>, dikerjakan dengan teliti dan tepat waktu.</h1>
+          <p class="lead">C.V. Semesta Bangun Abadi menangani pekerjaan sipil, mekanikal dan elektrikal, serta renovasi untuk rumah tinggal, usaha, instansi, dan sesama pelaku konstruksi.</p>
+          <div class="cta-row">
+            <a class="btn btn-wa" data-wa href="#kontak" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Konsultasi via WhatsApp</a>
+            <a class="btn btn-ghost" href="#layanan">Lihat layanan</a>
+          </div>
+          <div class="coverage"><span>Melayani seluruh Indonesia</span><span>Proyek perorangan hingga pemerintah</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 480 360" fill="none" stroke-linejoin="round">
+            <g stroke="var(--hero-line)" stroke-width="1" opacity=".35">
+              <path d="M0 60h480M0 120h480M0 180h480M0 240h480M0 300h480M60 0v360M120 0v360M180 0v360M240 0v360M300 0v360M360 0v360M420 0v360"/>
+            </g>
+            <path d="M20 310h440" stroke="var(--hero-ink)" stroke-width="3"/>
+            <g stroke="var(--hero-ink)" stroke-width="3">
+              <path d="M90 310V120M190 310V120M290 310V120"/>
+              <path d="M90 120h200M90 190h200M90 250h200"/>
+            </g>
+            <g stroke="var(--hero-line)" stroke-width="1.8">
+              <path d="M90 190l100-70M190 190l100-70M90 250l100-60M190 250l100-60"/>
+            </g>
+            <path d="M290 120h60v190h-60z" stroke="var(--hero-ink)" stroke-width="3" fill="var(--accent)" fill-opacity=".14"/>
+            <g stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
+              <path d="M400 310V40M400 40h-170M400 40l40 22M360 40v40"/>
+              <path d="M230 40v62"/>
+            </g>
+            <rect x="214" y="102" width="32" height="20" stroke="var(--accent)" stroke-width="3" fill="var(--hero)"/>
+            <g stroke="var(--accent)" stroke-width="1.6" fill="var(--accent)">
+              <path d="M90 338h200"/><path d="M90 332v12M290 332v12"/>
+              <text x="190" y="356" font-family="Inter, sans-serif" font-size="13" stroke="none" text-anchor="middle">20,00 m</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pelanggan" class="band wrap" style="scroll-margin-top: calc(4.5rem + env(safe-area-inset-top, 0px));">
+    <div class="section-head">
+      <p class="eyebrow">Siapa yang kami layani</p>
+      <h2>Empat jenis klien, satu standar kerja.</h2>
+      <p>Skala proyek berbeda, tetapi cara kerjanya sama: rencana jelas, biaya terbuka, dan pengawasan di lapangan.</p>
+    </div>
+    <div class="segments">
+      <article class="segment"><svg aria-hidden="true"><use href="#i-home"/></svg><h3>Pemilik proyek perorangan</h3><p>Pembangunan dan renovasi rumah tinggal (residensial) sesuai anggaran dan kebutuhan keluarga.</p></article>
+      <article class="segment"><svg aria-hidden="true"><use href="#i-biz"/></svg><h3>Pengembang dan pelaku bisnis</h3><p>Bangunan komersial dan industri seperti ruko, kantor, gudang, dan pabrik.</p></article>
+      <article class="segment"><svg aria-hidden="true"><use href="#i-gov"/></svg><h3>Instansi pemerintah dan BUMN</h3><p>Pekerjaan konstruksi dengan dokumentasi, pelaporan, dan jadwal yang tertib.</p></article>
+      <article class="segment"><svg aria-hidden="true"><use href="#i-b2b"/></svg><h3>Sesama pelaku konstruksi</h3><p>Kerja sama B2B sebagai subkontraktor untuk paket pekerjaan sipil maupun M&amp;E.</p></article>
+    </div>
+  </section>
+
+  <!-- TENTANG KAMI -->
+  <section id="tentang" class="alt">
+    <div class="wrap band">
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">Tentang kami</p>
+          <h2 style="font-size: clamp(1.7rem, 4.2vw, 2.5rem); font-weight: 800;">Kontraktor yang menjaga mutu dari gambar sampai serah terima.</h2>
+          <p>C.V. Semesta Bangun Abadi adalah perusahaan jasa konstruksi yang melayani pemilik proyek perorangan, pengembang, pelaku usaha, instansi pemerintah, BUMN, dan sesama kontraktor di seluruh Indonesia.</p>
+          <p>Kami mengerjakan pekerjaan sipil, mekanikal dan elektrikal, serta renovasi dan pemeliharaan bangunan. Setiap proyek dimulai dari survei lokasi dan rencana anggaran yang bisa diperiksa klien, lalu dijalankan dengan jadwal dan pelaporan yang jelas.</p>
+        </div>
+        <div class="vm">
+          <div class="vm-card">
+            <h3>Visi</h3>
+            <p>Menjadi mitra konstruksi yang dipercaya karena hasil kerja yang kuat, aman, dan jujur dalam setiap proyek.</p>
+          </div>
+          <div class="vm-card">
+            <h3>Misi</h3>
+            <ul>
+              <li>Mengerjakan setiap proyek sesuai gambar kerja, spesifikasi, dan standar mutu.</li>
+              <li>Menjalankan pekerjaan dengan menerapkan keselamatan dan kesehatan kerja (K3).</li>
+              <li>Menyerahkan pekerjaan sesuai jadwal dan kesepakatan biaya.</li>
+              <li>Menjaga komunikasi yang terbuka dengan klien selama proyek berjalan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="values">
+        <div class="value"><b>Mutu terukur</b><span>Material dan hasil kerja diperiksa terhadap spesifikasi.</span></div>
+        <div class="value"><b>Keselamatan kerja</b><span>K3 menjadi bagian dari rencana, bukan tambahan.</span></div>
+        <div class="value"><b>Tepat waktu</b><span>Jadwal kerja dipantau dan dilaporkan secara berkala.</span></div>
+        <div class="value"><b>Biaya transparan</b><span>Rencana anggaran dijelaskan per pekerjaan.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section id="layanan" class="band wrap">
+    <div class="section-head">
+      <p class="eyebrow">Layanan</p>
+      <h2>Tiga bidang pekerjaan untuk satu bangunan yang utuh.</h2>
+      <p>Anda bisa memakai satu layanan saja atau menggabungkannya dalam satu kontrak.</p>
+    </div>
+    <div class="services">
+      <article class="service">
+        <div class="ico"><svg aria-hidden="true"><use href="#i-civil"/></svg></div>
+        <h3>Jasa Konstruksi Sipil</h3>
+        <p>Pekerjaan struktur dan arsitektur dari tanah sampai atap.</p>
+        <ul>
+          <li>Pembangunan rumah tinggal, ruko, dan kantor</li>
+          <li>Pondasi, struktur beton, dan struktur baja</li>
+          <li>Gudang, pabrik, dan bangunan industri</li>
+          <li>Pekerjaan dinding, lantai, atap, dan finishing</li>
+          <li>Jalan lingkungan, drainase, dan pekerjaan tanah</li>
+        </ul>
+      </article>
+      <article class="service">
+        <div class="ico"><svg aria-hidden="true"><use href="#i-me"/></svg></div>
+        <h3>Mechanical &amp; Electrical</h3>
+        <p>Sistem listrik dan mekanikal yang dipasang rapi dan siap diuji.</p>
+        <ul>
+          <li>Instalasi listrik, panel, dan penerangan</li>
+          <li>Plumbing, perpipaan, dan sanitasi</li>
+          <li>Tata udara (AC dan ventilasi)</li>
+          <li>Sistem proteksi kebakaran</li>
+          <li>Pengujian dan serah terima sistem</li>
+        </ul>
+      </article>
+      <article class="service">
+        <div class="ico"><svg aria-hidden="true"><use href="#i-reno"/></svg></div>
+        <h3>Renovasi &amp; Pemeliharaan</h3>
+        <p>Perbaikan dan peningkatan bangunan yang sudah berdiri.</p>
+        <ul>
+          <li>Renovasi rumah, ruko, dan perkantoran</li>
+          <li>Perbaikan kebocoran, retak, dan kerusakan struktur ringan</li>
+          <li>Pengecatan dan penggantian finishing</li>
+          <li>Perawatan bangunan berkala</li>
+          <li>Paket subkontraktor untuk kontraktor lain</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="flow-title">Alur kerja sama</h3>
+    <ol class="flow">
+      <li><b>Konsultasi</b><span>Anda menyampaikan kebutuhan dan anggaran.</span></li>
+      <li><b>Survei lokasi</b><span>Tim memeriksa kondisi lapangan.</span></li>
+      <li><b>Penawaran dan RAB</b><span>Rencana anggaran dijelaskan per pekerjaan.</span></li>
+      <li><b>Kontrak</b><span>Lingkup, jadwal, dan pembayaran disepakati.</span></li>
+      <li><b>Pelaksanaan</b><span>Pekerjaan diawasi dan dilaporkan berkala.</span></li>
+      <li><b>Serah terima</b><span>Pemeriksaan akhir dan penyerahan pekerjaan.</span></li>
+    </ol>
+  </section>
+
+  <!-- GALERI -->
+  <section id="galeri" class="alt">
+    <div class="wrap band">
+      <div class="section-head">
+        <p class="eyebrow">Galeri</p>
+        <h2>Jenis pekerjaan yang kami tangani.</h2>
+        <p>Pilih kategori untuk melihat contoh pekerjaan.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter galeri">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
+        <button class="chip" type="button" data-filter="sipil" aria-pressed="false">Sipil</button>
+        <button class="chip" type="button" data-filter="me" aria-pressed="false">Mechanical &amp; Electrical</button>
+        <button class="chip" type="button" data-filter="reno" aria-pressed="false">Renovasi</button>
+      </div>
+      <div class="gallery" id="gallery">
+        <figure class="tile" data-cat="sipil" style="margin:0"><div class="ph"><svg role="img" aria-label="Ilustrasi struktur bangunan bertingkat"><use href="#s-civil"/></svg></div><figcaption class="cap"><b>Rumah tinggal dua lantai</b><span>Sipil · struktur dan finishing</span></figcaption></figure>
+        <figure class="tile" data-cat="sipil" style="margin:0"><div class="ph"><svg role="img" aria-label="Ilustrasi rangka bangunan dengan crane"><use href="#s-civil"/></svg></div><figcaption class="cap"><b>Gudang dan area produksi</b><span>Sipil · bangunan industri</span></figcaption></figure>
+        <figure class="tile" data-cat="me" style="margin:0"><div class="ph"><svg role="img" aria-label="Ilustrasi panel listrik dan jalur kabel"><use href="#s-me"/></svg></div><figcaption class="cap"><b>Panel distribusi listrik</b><span>M&amp;E · instalasi gedung</span></figcaption></figure>
+        <figure class="tile" data-cat="me" style="margin:0"><div class="ph"><svg role="img" aria-label="Ilustrasi sistem perpipaan dan kelistrikan"><use href="#s-me"/></svg></div><figcaption class="cap"><b>Perpipaan dan tata udara</b><span>M&amp;E · plumbing dan AC</span></figcaption></figure>
+        <figure class="tile" data-cat="reno" style="margin:0"><div class="ph"><svg role="img" aria-label="Ilustrasi rumah dengan perancah"><use href="#s-reno"/></svg></div><figcaption class="cap"><b>Renovasi ruko</b><span>Renovasi · fasad dan interior</span></figcaption></figure>
+        <figure class="tile" data-cat="reno" style="margin:0"><div class="ph"><svg role="img" aria-label="Ilustrasi bangunan dengan perancah"><use href="#s-reno"/></svg></div><figcaption class="cap"><b>Perawatan gedung perkantoran</b><span>Renovasi · pemeliharaan berkala</span></figcaption></figure>
+      </div>
+      <p class="gal-note">Gambar adalah ilustrasi jenis pekerjaan.</p>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="band wrap">
+    <div class="section-head">
+      <p class="eyebrow">Kontak</p>
+      <h2>Ceritakan proyek Anda, kami balas lewat WhatsApp.</h2>
+      <p>Sertakan jenis pekerjaan dan lokasi supaya kami bisa memberi arahan awal dengan cepat.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info">
+        <div class="info-item">
+          <span class="lab">WhatsApp</span>
+          <div class="row">
+            <span class="val" data-cfg="waDisplay" id="waText"></span>
+            <a class="btn btn-wa" data-wa href="#kontak" target="_blank" rel="noopener" style="min-height:2.4rem;padding:.4rem .9rem;font-size:.85rem"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="lab">Alamat kantor</span>
+          <span class="val" data-cfg="address"></span>
+          <span style="color:var(--muted);font-size:.88rem">Melayani proyek di seluruh Indonesia</span>
+        </div>
+        <div class="info-item">
+          <span class="lab">Email</span>
+          <div class="row">
+            <span class="val" data-cfg="email" id="emailText"></span>
+            <span style="display:flex;gap:.5rem;flex-wrap:wrap">
+              <button class="btn btn-outline" type="button" id="copyEmail">Salin</button>
+              <a class="btn btn-outline" id="mailLink" href="#kontak">Kirim email</a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <form class="form" id="waForm" autocomplete="off">
+        <h3>Konsultasi lewat WhatsApp</h3>
+        <p>Isi data singkat. Tombol di bawah membuka WhatsApp dengan pesan yang sudah tersusun.</p>
+        <div class="two">
+          <div class="field"><label for="fNama">Nama</label><input id="fNama" type="text" placeholder="Nama Anda"></div>
+          <div class="field"><label for="fLokasi">Lokasi proyek</label><input id="fLokasi" type="text" placeholder="Kota atau provinsi"></div>
+        </div>
+        <div class="field">
+          <label for="fJenis">Jenis kebutuhan</label>
+          <select id="fJenis">
+            <option>Jasa Konstruksi Sipil</option>
+            <option>Mechanical &amp; Electrical</option>
+            <option>Renovasi &amp; Pemeliharaan</option>
+            <option>Kerja sama subkontraktor</option>
+            <option>Belum yakin, ingin konsultasi</option>
+          </select>
+        </div>
+        <div class="field"><label for="fPesan">Keterangan proyek</label><textarea id="fPesan" placeholder="Ukuran bangunan, target waktu, atau hal lain yang perlu kami ketahui"></textarea></div>
+        <a class="btn btn-wa" id="waSend" href="#kontak" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Kirim lewat WhatsApp</a>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span><b>C.V. Semesta Bangun Abadi</b> · Jasa Konstruksi</span>
+    <span>&copy; <span id="yr">2026</span> Seluruh hak cipta dilindungi.</span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="#kontak" target="_blank" rel="noopener" aria-label="Hubungi lewat WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+
+<script>
+/* Ganti data kontak di sini. Nomor WhatsApp ditulis tanpa tanda plus dan tanpa nol di depan (kode negara 62). */
+const CFG = {
+  wa: "6281234567890",
+  waDisplay: "+62 812-3456-7890",
+  address: "Jl. [Nama Jalan] No. [Nomor], [Kota], [Provinsi]",
+  email: "nama@email-perusahaan.com",
+  company: "C.V. Semesta Bangun Abadi"
+};
+
+(function () {
+  var waBase = "https://wa.me/" + CFG.wa;
+  var greet = "Halo " + CFG.company + ", saya ingin berkonsultasi tentang proyek konstruksi.";
+
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    a.href = waBase + "?text=" + encodeURIComponent(greet);
+  });
+  document.querySelectorAll("[data-cfg]").forEach(function (el) {
+    el.textContent = CFG[el.getAttribute("data-cfg")];
+  });
+  document.getElementById("mailLink").href = "mailto:" + CFG.email;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* Menu HP */
+  var btn = document.getElementById("menuBtn");
+  var nav = document.getElementById("nav");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  }
+  btn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+
+  /* Filter galeri */
+  var chips = document.querySelectorAll(".chip");
+  var tiles = document.querySelectorAll("#gallery .tile");
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var f = c.getAttribute("data-filter");
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+      tiles.forEach(function (t) { t.hidden = !(f === "all" || t.getAttribute("data-cat") === f); });
+    });
+  });
+
+  /* Formulir: menyusun pesan WhatsApp */
+  var f = {
+    nama: document.getElementById("fNama"), lokasi: document.getElementById("fLokasi"),
+    jenis: document.getElementById("fJenis"), pesan: document.getElementById("fPesan")
+  };
+  var send = document.getElementById("waSend");
+  function compose() {
+    var t = "Halo " + CFG.company + ", ";
+    t += f.nama.value.trim() ? "saya " + f.nama.value.trim() + ". " : "saya ingin berkonsultasi. ";
+    t += "Kebutuhan: " + f.jenis.value + ".";
+    if (f.lokasi.value.trim()) t += " Lokasi proyek: " + f.lokasi.value.trim() + ".";
+    if (f.pesan.value.trim()) t += " " + f.pesan.value.trim();
+    send.href = waBase + "?text=" + encodeURIComponent(t);
+  }
+  Object.keys(f).forEach(function (k) { f[k].addEventListener("input", compose); f[k].addEventListener("change", compose); });
+  document.getElementById("waForm").addEventListener("submit", function (e) { e.preventDefault(); });
+  compose();
+
+  /* Salin email */
+  var copyBtn = document.getElementById("copyEmail");
+  copyBtn.addEventListener("click", function () {
+    function done() { copyBtn.textContent = "Tersalin"; setTimeout(function () { copyBtn.textContent = "Salin"; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("emailText"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      copyBtn.textContent = "Teks terpilih";
+    }
+    try {
+      navigator.clipboard.writeText(CFG.email).then(done, fallback);
+    } catch (err) { fallback(); }
+  });
+})();
+</script>
+
+</body>
+</html>
